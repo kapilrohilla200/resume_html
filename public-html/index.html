@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kapil Rohilla | QA Automation</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            /* Modern Color Palette */
+            --primary: #2563eb;       /* Royal Blue */
+            --primary-dark: #1d4ed8;  /* Darker Blue */
+            --bg: #f3f4f6;           /* Light Grey Background */
+            --card-bg: #ffffff;      /* White Cards */
+            --text-main: #1f2937;    /* Dark Grey Text */
+            --text-muted: #6b7280;   /* Muted Text */
+            --border: #e5e7eb;       /* Light Border */
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-main);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: color 0.2s;
+        }
+
+        /* Layout */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            display: grid;
+            grid-template-columns: 300px 1fr; /* Fixed sidebar, fluid content */
+            gap: 40px;
+            align-items: start;
+        }
+
+        /* Sidebar Styling */
+        .sidebar {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            position: sticky; /* Keeps sidebar visible on scroll */
+            top: 40px;
+        }
+
+        .profile-wrapper {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 20px;
+        }
+
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--bg);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .name {
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: var(--text-main);
+        }
+
+        .role {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 25px;
+            background: #eff6ff;
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 50px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            text-align: left;
+            margin-top: 20px;
+            border-top: 1px solid var(--border);
+            padding-top: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .contact-item i {
+            color: var(--primary);
+            width: 16px;
+        }
+
+        .contact-item:hover {
+            color: var(--primary);
+        }
+
+        /* Main Content */
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 15px;
+        }
+
+        .section-title i {
+            color: var(--primary);
+            background: #eff6ff;
+            padding: 10px;
+            border-radius: 10px;
+            font-size: 18px;
+        }
+
+        /* Skills Chips */
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-tag {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s;
+            cursor: default;
+        }
+
+        .skill-tag:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        /* Experience Timeline */
+        .timeline-item {
+            position: relative;
+            padding-left: 20px;
+            border-left: 2px solid var(--border);
+            margin-bottom: 10px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -6px;
+            top: 6px;
+            width: 10px;
+            height: 10px;
+            background: var(--primary);
+            border-radius: 50%;
+            border: 2px solid white;
+            box-shadow: 0 0 0 2px var(--primary);
+        }
+
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+        }
+
+        .job-title {
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .job-company {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .job-date {
+            font-size: 13px;
+            color: var(--text-muted);
+            background: #f3f4f6;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+
+        .job-desc {
+            margin-top: 10px;
+            color: #4b5563;
+        }
+
+        .job-desc li {
+            margin-bottom: 6px;
+            margin-left: 20px;
+            font-size: 15px;
+        }
+
+        /* Projects List */
+        .project-item {
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px dashed var(--border);
+        }
+
+        .project-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+            margin-bottom: 0;
+        }
+
+        .project-name {
+            font-weight: 700;
+            font-size: 16px;
+            color: var(--text-main);
+            margin-bottom: 4px;
+        }
+
+        .project-tech {
+            font-size: 13px;
+            color: var(--primary);
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        /* Education */
+        .edu-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            align-items: center;
+        }
+
+        .edu-degree {
+            font-weight: 700;
+            display: block;
+        }
+
+        .edu-school {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 900px) {
+            .container {
+                grid-template-columns: 1fr;
+                padding: 20px;
+                gap: 20px;
+            }
+
+            .sidebar {
+                position: relative;
+                top: 0;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .contact-info {
+                align-items: center;
+            }
+            
+            .job-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 5px;
+            }
+        }
+
+        /* Print Styling */
+        @media print {
+            body { background: white; color: black; }
+            .container { grid-template-columns: 1fr; padding: 0; max-width: 100%; display: block; }
+            .sidebar { position: relative; box-shadow: none; padding: 0; text-align: left; margin-bottom: 30px; border-bottom: 2px solid #000; padding-bottom: 20px; }
+            .profile-wrapper { display: none; }
+            .contact-info { flex-direction: row; flex-wrap: wrap; gap: 20px; border: none; padding-top: 10px; }
+            .card { box-shadow: none; padding: 0; margin-bottom: 30px; border: none; page-break-inside: avoid; }
+            .skill-tag { border: 1px solid #000; color: black; background: none; }
+            .section-title i { display: none; }
+            .section-title { border-bottom: 1px solid #000; }
+            a { text-decoration: none; color: black; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <aside class="sidebar">
+            <div class="profile-wrapper">
+                <img src="Profile.jpg" alt="Kapil Rohilla" class="profile-img" />
+            </div>
+            <h1 class="name">Kapil Rohilla</h1>
+            <div class="role">QA Automation | SDE Developer</div>
+            
+            <div class="contact-info">
+                <a href="tel:+918950805091" class="contact-item">
+                    <i class="fa-solid fa-phone"></i> +91-8950805091
+                </a>
+                <a href="mailto:kapilrohilla2001@gmail.com" class="contact-item">
+                    <i class="fa-solid fa-envelope"></i> kapilrohilla2001@gmail.com
+                </a>
+                <a href="https://linkedin.com/in/kapil-rohilla" target="_blank" class="contact-item">
+                    <i class="fa-brands fa-linkedin"></i> linkedin.com/in/kapil-rohilla
+                </a>
+                <div class="contact-item">
+                    <i class="fa-solid fa-location-dot"></i> India
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            
+            <section class="card">
+                <h2 class="section-title">
+                    <i class="fa-solid fa-user-check"></i> Summary
+                </h2>
+                <p>
+                    Detail-oriented <strong>QA Engineer</strong> with a strong foundation in manual testing,
+                    test case writing, UI validation, and defect reporting. Proficient in tools like 
+                    <strong>Jira, Selenium, and TestNG</strong>. Trained in SDLC/STLC methodologies with a focus on 
+                    delivering bug-free, high-quality software solutions.
+                </p>
+            </section>
+
+            <section class="card">
+                <h2 class="section-title">
+                    <i class="fa-solid fa-layer-group"></i> Technical Skills
+                </h2>
+                <div class="skills-container">
+                    <span class="skill-tag">Java</span>
+                    <span class="skill-tag">Python</span>
+                    <span class="skill-tag">SQL</span>
+                    <span class="skill-tag">HTML / CSS</span>
+                    <span class="skill-tag">Jira</span>
+                    <span class="skill-tag">Selenium WebDriver</span>
+                    <span class="skill-tag">TestNG</span>
+                    <span class="skill-tag">Manual Testing</span>
+                    <span class="skill-tag">Regression Testing</span>
+                    <span class="skill-tag">Smoke Testing</span>
+                    <span class="skill-tag">SDLC / STLC</span>
+                </div>
+            </section>
+
+            <section class="card">
+                <h2 class="section-title">
+                    <i class="fa-solid fa-briefcase"></i> Experience
+                </h2>
+                
+                <div class="timeline-item">
+                    <div class="job-header">
+                        <div>
+                            <div class="job-title">Functional Testing Intern</div>
+                            <div class="job-company">A1QA (Remote)</div>
+                        </div>
+                        <div class="job-date">May 2025 – August 2025</div>
+                    </div>
+                    <ul class="job-desc">
+                        <li>Performed rigorous manual testing of mobile, web, and desktop applications.</li>
+                        <li>Designed and executed comprehensive test surveys and acceptance sheets.</li>
+                        <li>Identified and logged <strong>100+ defects</strong> in Jira, including severity and priority analysis.</li>
+                        <li>Generated detailed quality reports highlighting test coverage, pass/fail rates, and risk areas.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="card">
+                <h2 class="section-title">
+                    <i class="fa-solid fa-code-branch"></i> Projects
+                </h2>
+                
+                <div class="project-item">
+                    <div class="project-name">FlutterQuiz Application</div>
+                    <span class="project-tech">Manual Testing • Android & iOS</span>
+                    <p>Conducted extensive functional testing on mobile platforms. Reported 40+ UI/UX defects and created final release quality reports.</p>
+                </div>
+
+                <div class="project-item">
+                    <div class="project-name">Kimba Windows App</div>
+                    <span class="project-tech">Desktop Testing • Jira</span>
+                    <p>Performed Functional, GUI, and Installation testing. Logged 30+ defects regarding installation flow and UI responsiveness.</p>
+                </div>
+
+                <div class="project-item">
+                    <div class="project-name">Face Recognition Attendance System</div>
+                    <span class="project-tech">Python • OpenCV • Firebase</span>
+                    <p>Developed an automated attendance system. Created test cases to validate facial recognition accuracy under various lighting conditions.</p>
+                </div>
+            </section>
+
+            <section class="card">
+                <h2 class="section-title">
+                    <i class="fa-solid fa-graduation-cap"></i> Education
+                </h2>
+                
+                <div class="edu-item">
+                    <div>
+                        <span class="edu-degree">Master of Computer Applications (MCA)</span>
+                        <span class="edu-school">Chandigarh University</span>
+                    </div>
+                    <div class="job-date">2025</div>
+                </div>
+
+                <div class="edu-item">
+                    <div>
+                        <span class="edu-degree">Bachelor of Science (B.Sc)</span>
+                        <span class="edu-school">All India Jatt Heroes Memorial College</span>
+                    </div>
+                    <div class="job-date">2023</div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+</body>
+</html>
